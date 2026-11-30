@@ -77,7 +77,7 @@
       .to(badField, { backgroundColor: '#fdf0dc', color: '#9a5b0b', boxShadow: '0 0 0 2px #e9a23b', duration: 0.2 }, '<')
       .to(flag, { autoAlpha: 1, y: 0, scale: 1, duration: 0.35 })
       .to(badField, { text: 'VIN …123456', backgroundColor: '#e3f5ec', color: '#16754f', boxShadow: '0 0 0 2px #3fb68b', duration: 0.4 }, '+=0.4')
-      .to(flagChip, { text: 'VIN match', backgroundColor: '#e3f5ec', color: '#16754f', duration: 0.3 }, '<')
+      .to(flagChip, { text: 'VIN match', backgroundColor: '#eef9f3', borderColor: '#bfe6d0', color: '#16754f', duration: 0.3 }, '<')
       .to(flagText, { text: 'Corrected insurance card uploaded and re-checked.', duration: 0.5 }, '<')
       .to(vinPapers, { x: 0, scale: 1, zIndex: 0, duration: 0.3 }, '+=0.2');
 
@@ -104,7 +104,7 @@
         trigger: layoutEl,
         pin: section,
         start: 'center center',
-        end: '+=320%',
+        end: '+=210%', // ~2 screens of scroll for the 4 steps (was 320%; shortened after review)
         scrub: 0.25,
         refreshPriority: 1, // created after the site's own triggers but sits above them on the page
         onUpdate: function (self) {
