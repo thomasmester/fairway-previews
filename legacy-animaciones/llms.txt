@@ -1,0 +1,28 @@
+# Fairway
+
+> Fairway is AI-powered vehicle title and registration software for auto dealers, lenders, fleet management companies, DMVs and titling partners. A 50-state rules engine generates transaction checklists, an AI audit checks title paperwork before it reaches the DMV, and DMV forms are filled automatically. About 1 million titles are automated on Fairway each year.
+
+Key facts:
+- Company: Fairway is the trade name of Palermo Solutions, Inc.. Founders: Tyler Raugh (CEO) and Conrado Marturet (CTO).
+- Coverage: all 50 US states and 3,000+ counties.
+- Results: 6x more applications processed per clerk; 2x more errors found than manual review.
+- Texas: Fairway Complete files Texas title and registration for dealers for $29 per deal (can be passed through to the customer); under 2% of filings returned; 24-hour average approval.
+- Proof: South Carolina Automobile Dealers Association (SCADA): 65% less dealer title processing time, 60%+ instant approvals across 750k titles a year.
+- Security: SOC 2 Type II report available under NDA (https://trust.getfairway.com/).
+- Contact: info@getfairway.com
+
+## Solutions
+- [All solutions](https://thomasmester.github.io/fairway-previews/legacy-animaciones/solutions): Title and registration automation for dealers, Texas dealers, lenders, fleet management companies, DMVs and titling partners, across all 50 states.
+- [Dealers and auctions](https://thomasmester.github.io/fairway-previews/legacy-animaciones/solutions/dealers-and-auctions): Catch deal jacket errors before the DMV does. Fairway builds state checklists, audits paperwork with AI and fills DMV forms for dealers and auctions.
+- [Texas dealers: Fairway Complete, $29 per deal](https://thomasmester.github.io/fairway-previews/legacy-animaciones/solutions/texas): Fairway checks paperwork in two minutes, manages Texas title and registration submission, and ships registration stickers. The DMV ships the title.
+- [Lenders: lien perfection and title management](https://thomasmester.github.io/fairway-previews/legacy-animaciones/solutions/lenders): Perfect liens faster in all 50 states. Fairway audits title packets with AI, chases missing documents and fills state forms for auto lenders.
+- [Fleet management companies](https://thomasmester.github.io/fairway-previews/legacy-animaciones/solutions/fleet-management): Automate titles, registrations and renewals across a fleet vehicle’s lifecycle, from acquisition to remarketing, with 50-state rules and AI checks.
+- [DMVs and motor vehicle agencies](https://thomasmester.github.io/fairway-previews/legacy-animaciones/solutions/dmv): Fairway sits on top of existing DMV systems to codify title rules, audit applications with AI and give dealers and citizens self-service portals.
+- [Partners: EVRs, title processors, associations](https://thomasmester.github.io/fairway-previews/legacy-animaciones/solutions/partners): Embed Fairway’s 50-state rules engine, AI document audit and form automation in your platform through APIs built for the vehicle titling ecosystem.
+
+## Proof
+- [South Carolina (SCADA) case study](https://thomasmester.github.io/fairway-previews/legacy-animaciones/customer/scada): How the South Carolina Automobile Dealers Association used Fairway to audit 750k titles a year: 65% less audit time and 60%+ instant approvals.
+
+## Company
+- [About Fairway](https://thomasmester.github.io/fairway-previews/legacy-animaciones/about): Fairway builds AI software for vehicle title and registration. Founded by Tyler Raugh and Conrado Marturet to make titling fast, accurate and compliant.
+- [Contact and demo requests](https://thomasmester.github.io/fairway-previews/legacy-animaciones/contact): Questions about Fairway’s title and registration software? Contact our team or request a demo for your dealership, lender, fleet or DMV.

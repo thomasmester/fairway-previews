@@ -1,0 +1,103 @@
+/* Fairway animations on the classic site, ported from the web/ redesign (branch rediseno-astro):
+   - hero: US county map (fw/usmap.js) in the dark clipped panel that held the background video
+   - "Your Titling Workflow, Automated": deal jacket scroll scene (fw/dealjacket.js), pinned on desktop
+   Inserted by scripts/build.mjs on the home page only. Colors and fonts are the Webflow swatches. */
+:root {
+  --fw-accent: #5c7cb4;
+  --fw-accent-soft: #8ea8d4;
+  --fw-navy: #13253c;
+  --fw-panel: #18212a;
+  --fw-mist: #ecf2f8;
+  --fw-muted: #4b5f7c;
+  --fw-on-dark-muted: #a9bbd4;
+  --fw-ok: #3fb68b;
+  --fw-warn: #e9a23b;
+  --fw-line: rgba(19, 37, 60, 0.12);
+  --fw-line-dark: rgba(212, 228, 244, 0.1);
+  --fw-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --fw-display: "Inter Tight", Inter, sans-serif;
+  --fw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fw-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Hero map ---------- */
+/* .clippy-video keeps Webflow's mobile heights (36/26/20rem); on desktop the panel is sized by its wrapper. */
+.fw-hero-map { position: relative; width: 100%; overflow: hidden; }
+@media (min-width: 992px) { .fw-hero-map { position: absolute; inset: 0; height: auto; } }
+.fw-usmap { position: absolute; inset: 10% calc(4% + 2rem) 15% 16%; }
+.fw-usmap canvas { display: block; width: 100%; height: 100%; }
+.fw-usmap__label { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font: 400 0.75rem/1 var(--fw-mono); color: var(--fw-navy); background: #fff; padding: 0.45rem 0.65rem; border-radius: 100vw; box-shadow: 0 10px 24px -10px rgba(10, 20, 35, 0.6); opacity: 0; transition: opacity 0.3s ease, transform 0.6s var(--fw-ease); }
+.fw-usmap__label.is-on { opacity: 1; }
+.fw-usmap__caption { position: absolute; left: 16%; bottom: 7%; margin: 0; display: flex; align-items: center; gap: 0.6rem; font: 400 0.8125rem/1.2 var(--fw-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fw-on-dark-muted); }
+.fw-usmap__caption i { flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #aacaff; box-shadow: 0 0 0 4px rgba(170, 202, 255, 0.18); }
+@media (max-width: 991px) {
+  .fw-usmap { inset: 8% calc(5% + 4rem) 16% 12%; }
+  .fw-usmap__caption { left: 12%; bottom: 6%; font-size: 0.6875rem; }
+}
+@media (max-width: 479px) { .fw-usmap__caption { display: none; } .fw-usmap { inset: 8% calc(4% + 2rem) 6% 10%; } }
+
+/* ---------- Deal jacket scene ---------- */
+/* Desktop: the stage replaces the static workflow image. Below 992px the original image stays. */
+.fw-dj { display: none; position: absolute; inset: 0; overflow: hidden; color: var(--fw-navy); font-family: Inter, sans-serif; font-size: 0.8125rem; line-height: 1.4; text-align: left; }
+@media (min-width: 992px) {
+  .fw-dj-section .split_image { background: var(--fw-panel); max-height: calc(100vh - 4rem); }
+  .fw-dj-section .split_image > img { display: none; }
+  .fw-dj { display: block; }
+}
+.fw-dj::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--fw-line-dark) 1px, transparent 1px), linear-gradient(90deg, var(--fw-line-dark) 1px, transparent 1px); background-size: 32px 32px; mask-image: radial-gradient(80% 70% at 45% 45%, #000 40%, transparent 100%); -webkit-mask-image: radial-gradient(80% 70% at 45% 45%, #000 40%, transparent 100%); }
+.fw-dj svg { display: block; }
+.fw-dj__progress { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(255, 255, 255, 0.08); }
+.fw-dj__progress i { position: absolute; inset: 0; background: var(--fw-accent-soft); transform-origin: 0 50%; transform: scaleX(0); }
+
+.fw-dj__docs { position: absolute; left: 7%; top: 14%; width: 46%; height: 58%; }
+.fw-paper { position: absolute; left: 0; top: calc(var(--i) * 11.5%); width: 100%; height: 30%; padding: 0.6rem 0.75rem; border-radius: 10px; background: #f8fafd; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.6); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 0.3rem 0.5rem; font-size: 0.75rem; transform: rotate(calc((var(--i) - 2.5) * 0.8deg)); }
+.fw-paper b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fw-paper__lines { grid-column: 1 / -1; display: grid; gap: 4px; align-content: start; }
+.fw-paper__lines i { height: 4px; border-radius: 2px; background: #dfe7f2; }
+.fw-paper__lines i:nth-child(2) { width: 80%; }
+.fw-paper__lines i:nth-child(3) { width: 60%; }
+.fw-paper__field { grid-row: 1; grid-column: 2; font: 400 0.6875rem/1 var(--fw-mono); color: var(--fw-muted); padding: 0.25rem 0.4rem; border-radius: 4px; background: var(--fw-mist); align-self: start; white-space: nowrap; }
+.fw-paper__sig { grid-column: 1 / -1; height: 1px; width: 45%; background: #b7c5d8; justify-self: end; }
+.fw-dj__beam { position: absolute; left: -6%; right: -6%; top: 0; height: 18%; pointer-events: none; opacity: 0; background: linear-gradient(180deg, transparent, rgba(142, 168, 212, 0.25) 70%, rgba(205, 222, 245, 0.85) 97%, transparent); border-radius: 8px; }
+
+.fw-dj__panel { position: absolute; right: 5%; top: 21%; width: 41%; padding: 0.9rem; border-radius: 1rem; background: #fff; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.65); display: grid; gap: 0.15rem; }
+.fw-dj__panel--form { gap: 0.45rem; }
+.fw-dj__label { margin: 0 0 0.35rem; white-space: nowrap; font: 400 0.6875rem/1.2 var(--fw-mono); letter-spacing: 0.03em; text-transform: uppercase; color: var(--fw-muted); }
+.fw-dj__row { display: grid; grid-template-columns: 1.1rem 1fr; gap: 0.6rem; align-items: center; padding: 0.45rem 0; border-bottom: 1px dashed var(--fw-line); }
+.fw-dj__row:last-child { border-bottom: 0; }
+.fw-mbox { width: 1.1rem; height: 1.1rem; border-radius: 4px; display: grid; place-items: center; color: #fff; background: var(--fw-ok); }
+.fw-mbox svg { width: 0.7rem; height: 0.7rem; }
+.fw-mfield { display: grid; gap: 0.25rem; padding: 0.5rem 0.65rem; border-radius: 6px; background: var(--fw-mist); }
+.fw-mfield span { font: 400 0.625rem/1 var(--fw-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--fw-muted); }
+.fw-mfield b { font-weight: 600; min-height: 1.4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fw-mchip { justify-self: start; font: 400 0.6875rem/1 var(--fw-mono); padding: 0.35rem 0.55rem; border-radius: 100vw; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.35rem; }
+.fw-mchip::before { content: ''; width: 0.38rem; height: 0.38rem; border-radius: 50%; background: currentColor; }
+.fw-mchip--ok { color: #16754f; background: #e3f5ec; }
+.fw-mchip--warn { color: #9a5b0b; background: #fdf0dc; }
+
+.fw-dj__flag { position: absolute; left: 16%; top: 62%; width: 64%; padding: 0.8rem 0.95rem; border-radius: 1rem; background: #fff; box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.7); display: grid; gap: 0.45rem; z-index: 3; }
+.fw-dj__flag p { margin: 0; }
+.fw-dj__flag code { font-family: var(--fw-mono); font-size: 0.75rem; }
+.fw-dj__msgs { position: absolute; right: 5%; bottom: 13%; width: 64%; display: grid; gap: 0.5rem; z-index: 3; }
+.fw-mmsg { margin: 0; max-width: 88%; padding: 0.65rem 0.8rem; border-radius: 12px; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6); }
+.fw-mmsg--out { justify-self: end; background: var(--fw-accent); color: #fff; border-bottom-right-radius: 4px; }
+.fw-mmsg--in { background: #fff; border-bottom-left-radius: 4px; }
+.fw-mfile { display: inline-flex; align-items: center; gap: 0.4rem; font: 400 0.75rem/1 var(--fw-mono); }
+.fw-mfile svg { width: 0.95rem; height: 0.95rem; }
+.fw-dj__packet { position: absolute; left: 7%; top: 14%; width: 46%; height: calc(58% * 0.3); z-index: 5; padding: 0.75rem 0.9rem; border-radius: 10px; background: #fff; display: none; align-content: space-between; box-shadow: 0 0 0 2px var(--fw-ok), 0 24px 48px -20px rgba(0, 0, 0, 0.7); }
+.fw-dj__packet b { font-size: 0.9375rem; font-weight: 600; }
+.fw-dj__stamp { position: absolute; left: 50%; top: 66%; translate: -50% -50%; z-index: 4; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1.4rem; border-radius: 100vw; background: var(--fw-ok); color: #fff; white-space: nowrap; font: 700 1.3rem/1 var(--fw-display); letter-spacing: -0.01em; box-shadow: 0 0 0 10px rgba(63, 182, 139, 0.18), 0 30px 60px -20px rgba(0, 0, 0, 0.6); }
+.fw-dj__stamp svg { width: 1.4rem; height: 1.4rem; }
+.fw-dj__caption { position: absolute; left: 1.5rem; bottom: 1.4rem; margin: 0; font: 400 0.75rem/1 var(--fw-mono); color: var(--fw-on-dark-muted); }
+
+/* Static composition (no JS or reduced motion): documents, checklist done, "Ready to submit". */
+.fw-dj__flag, .fw-dj__panel--form, .fw-dj__msgs, .fw-dj__caption, .fw-dj__progress { display: none; }
+.fw-dj.is-live .fw-dj__flag, .fw-dj.is-live .fw-dj__panel--form, .fw-dj.is-live .fw-dj__msgs, .fw-dj.is-live .fw-dj__packet { display: grid; }
+.fw-dj.is-live .fw-dj__caption, .fw-dj.is-live .fw-dj__progress { display: block; }
+.fw-dj.is-live .fw-dj__row .fw-mbox { background: none; box-shadow: inset 0 0 0 1.5px rgba(19, 37, 60, 0.25); }
+.fw-dj.is-live .fw-dj__row .fw-mbox svg { opacity: 0; transform: scale(0.4); }
+
+/* The four workflow cards follow the story: the active one is highlighted. */
+.fw-dj-live .split_block-item { transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease, opacity 0.35s ease; }
+.fw-dj-live .split_block-item:not(.is-active) { opacity: 0.5; }
+.fw-dj-live .split_block-item.is-active { border-color: var(--fw-accent); box-shadow: 0 0 0 1px var(--fw-accent), 0 18px 40px -24px rgba(19, 37, 60, 0.45); background-color: #f6f9fd; }
