@@ -39,6 +39,7 @@
     bad: badField.innerHTML, chip: flagChip.textContent, chipClass: flagChip.className, flag: flagText.innerHTML,
   };
 
+  var navH = function () { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fw-nav-h')) || 0; };
   var setActive = function (i) {
     steps.forEach(function (s, j) { s.classList.toggle('is-active', j === i); });
     caption.textContent = 'Step ' + (i + 1) + ' of ' + steps.length + ': ' + titles[i];
@@ -103,7 +104,8 @@
       scrollTrigger: {
         trigger: layoutEl,
         pin: section,
-        start: 'center center',
+        // Centered in the space below the sticky navbar (--fw-nav-h, set by fw/nav.js).
+        start: function () { var h = navH(); return 'center ' + Math.round(h + (innerHeight - h) / 2) + 'px'; },
         end: '+=210%', // ~2 screens of scroll for the 4 steps (was 320%; shortened after review)
         scrub: 0.25,
         refreshPriority: 1, // created after the site's own triggers but sits above them on the page

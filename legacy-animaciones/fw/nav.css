@@ -1,0 +1,34 @@
+/* Sticky navbar on every page, so "Schedule a Demo" is always one click away (fw/nav.js, scripts/build.mjs).
+   Once the page scrolls, the bar compacts (less padding, soft shadow). The height it gives up is handed to
+   the first section below it (.fw-nav-next, a transparent top border over the section's own background),
+   so the page never shifts. Webflow's nav padding is 1.25rem (desktop), 1rem (<=991px), .75rem (<=767px). */
+.nav_component.w-nav { position: sticky; top: 0; z-index: 1000; transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease; }
+.fw-nav-next { border-top: 0 solid transparent; transition: border-top-width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.fw-nav-compact .nav_component.w-nav { padding-top: 0.6rem; padding-bottom: 0.6rem; box-shadow: 0 12px 28px -20px rgba(19, 37, 60, 0.6); }
+.fw-nav-compact .fw-nav-next { border-top-width: 1.3rem; } /* 2 x (1.25 - 0.6) */
+@media (max-width: 991px) { .fw-nav-compact .fw-nav-next { border-top-width: 0.8rem; } } /* 2 x (1 - 0.6) */
+@media (max-width: 767px) {
+  .fw-nav-compact .nav_component.w-nav { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .fw-nav-compact .fw-nav-next { border-top-width: 0.5rem; } /* 2 x (0.75 - 0.5) */
+}
+html { scroll-padding-top: calc(var(--fw-nav-h, 5rem) + 1rem); }
+
+/* Phones and tablets: the menu collapses behind the hamburger, so the demo button stays visible next to it.
+   (Webflow makes .nav_btn full width with a fixed height for the open menu; this one stays compact.) */
+.fw-nav-cta { display: none; }
+@media (max-width: 991px) {
+  .nav_component .nav_brand { flex: none; }
+  .nav_btn.btn_secondary.fw-nav-cta { display: flex; flex: none; font-family: inherit; cursor: pointer; width: auto; height: auto; min-height: 0; margin: 0 0.75rem 0 auto; padding: 0.55rem 1rem; font-size: 0.875rem; line-height: 1.2; white-space: nowrap; text-decoration: none; }
+}
+@media (max-width: 479px) {
+  .nav_component .nav_brand { width: 8.5rem; }
+  .nav_btn.btn_secondary.fw-nav-cta { padding: 0.5rem 0.75rem; font-size: 0.8125rem; margin: 0 0.25rem 0 auto; }
+}
+@media (max-width: 400px) { .nav_component .nav_brand { width: 7rem; } }
+@media (max-width: 359px) {
+  .nav_component .nav_brand { width: 6rem; }
+  .nav_btn.btn_secondary.fw-nav-cta { padding: 0.45rem 0.6rem; font-size: 0.75rem; margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav_component.w-nav, .fw-nav-next { transition: none; }
+}

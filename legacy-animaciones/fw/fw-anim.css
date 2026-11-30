@@ -104,7 +104,7 @@
 /* Desktop: the stage replaces the static workflow image. Below 992px the original image stays. */
 .fw-dj { display: none; position: absolute; inset: 0; overflow: hidden; color: var(--fw-navy); font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 0.8125rem; line-height: 1.4; text-align: left; }
 @media (min-width: 992px) {
-  .fw-dj-section .split_image { background: var(--fw-panel); max-height: calc(100vh - 4rem); }
+  .fw-dj-section .split_image { background: var(--fw-panel); max-height: calc(100vh - var(--fw-nav-h, 0px) - 3rem); }
   .fw-dj-section .split_image > img { display: none; }
   .fw-dj { display: block; }
 }
