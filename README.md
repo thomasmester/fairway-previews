@@ -7,7 +7,7 @@ One folder per preview, listed in `index.html`:
 
 | Folder | What | Built from |
 |---|---|---|
-| `legacy-animaciones/` | Current Webflow design + SEO layer + hero US county map + deal jacket scroll scene | `fairway-seo-checkup` branch `legacy-seo-animaciones` (4c2ff8d), `classic/` |
+| `legacy-animaciones/` | Current Webflow design + SEO layer + hero audit console + deal jacket scroll scene | `fairway-seo-checkup` branch `legacy-seo-animaciones` (918f478), `classic/` |
 
 Add a preview (from `fairway-seo-checkup/classic`):
 
