@@ -101,16 +101,18 @@
 }
 
 /* ---------- Deal jacket scene ---------- */
-/* Desktop: the stage replaces the static workflow image. Below 992px the original image stays. */
+/* Desktop: the stage replaces the static workflow image and plays on its own (fw/dealjacket.js).
+   Below 992px the original image stays. */
 .fw-dj { display: none; position: absolute; inset: 0; overflow: hidden; color: var(--fw-navy); font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; font-size: 0.8125rem; line-height: 1.4; text-align: left; }
 @media (min-width: 992px) {
-  .fw-dj-section .split_image { background: var(--fw-panel); max-height: calc(100vh - var(--fw-nav-h, 0px) - 3rem); }
+  .fw-dj-section .split_image { background: var(--fw-panel); }
   .fw-dj-section .split_image > img { display: none; }
   .fw-dj { display: block; }
 }
 .fw-dj svg { display: block; }
-.fw-dj__progress { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgba(255, 255, 255, 0.08); }
-.fw-dj__progress i { position: absolute; inset: 0; background: var(--fw-accent-soft); transform-origin: 0 50%; transform: scaleX(0); }
+.fw-dj__pause { position: absolute; right: 1.25rem; bottom: 1.1rem; z-index: 6; border: 0; border-radius: 100vw; padding: 0.35rem 0.8rem; background: rgba(255, 255, 255, 0.08); color: #e6eef8; font: 500 0.75rem/1.2 Inter, sans-serif; cursor: pointer; }
+.fw-dj__pause:hover { background: rgba(255, 255, 255, 0.16); }
+.fw-dj__pause[hidden] { display: none; }
 
 .fw-dj__docs { position: absolute; left: 7%; top: 14%; width: 46%; height: 58%; }
 .fw-paper { position: absolute; left: 0; top: calc(var(--i) * 11.5%); width: 100%; height: 30%; padding: 0.6rem 0.75rem; border-radius: 10px; background: #f8fafd; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.6); display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; gap: 0.3rem 0.5rem; font-size: 0.75rem; transform: rotate(calc((var(--i) - 2.5) * 0.8deg)); }
@@ -120,6 +122,9 @@
 .fw-paper__lines i:nth-child(2) { width: 80%; }
 .fw-paper__lines i:nth-child(3) { width: 60%; }
 .fw-paper__field { grid-row: 1; grid-column: 2; font: 500 0.6875rem/1 Inter, sans-serif; color: var(--fw-muted); padding: 0.25rem 0.4rem; border-radius: 4px; background: var(--fw-mist); align-self: start; white-space: nowrap; }
+.fw-paper__field.is-bad { background: #fdf5e8; color: #9a5b0b; box-shadow: 0 0 0 2px var(--fw-warn); }
+.fw-paper__field.is-ok { background: #eef9f3; color: #16754f; box-shadow: 0 0 0 2px var(--fw-ok); }
+.fw-paper__field { transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; }
 .fw-paper__sig { grid-column: 1 / -1; height: 1px; width: 45%; background: #b7c5d8; justify-self: end; }
 .fw-dj__beam { position: absolute; left: -6%; right: -6%; top: 0; height: 18%; pointer-events: none; opacity: 0; background: linear-gradient(180deg, transparent, rgba(142, 168, 212, 0.25) 70%, rgba(205, 222, 245, 0.85) 97%, transparent); border-radius: 8px; }
 
@@ -154,13 +159,13 @@
 .fw-dj__caption { position: absolute; left: 1.5rem; bottom: 1.4rem; margin: 0; font: 500 0.8125rem/1 Inter, sans-serif; color: var(--fw-on-dark-muted); }
 
 /* Static composition (no JS or reduced motion): documents, checklist done, "Ready to submit". */
-.fw-dj__flag, .fw-dj__panel--form, .fw-dj__msgs, .fw-dj__caption, .fw-dj__progress { display: none; }
+.fw-dj__flag, .fw-dj__panel--form, .fw-dj__msgs, .fw-dj__caption { display: none; }
 .fw-dj.is-live .fw-dj__flag, .fw-dj.is-live .fw-dj__panel--form, .fw-dj.is-live .fw-dj__msgs, .fw-dj.is-live .fw-dj__packet { display: grid; }
-.fw-dj.is-live .fw-dj__caption, .fw-dj.is-live .fw-dj__progress { display: block; }
+.fw-dj.is-live .fw-dj__caption { display: block; }
 .fw-dj.is-live .fw-dj__row .fw-mbox { background: none; box-shadow: inset 0 0 0 1.5px rgba(19, 37, 60, 0.25); }
 .fw-dj.is-live .fw-dj__row .fw-mbox svg { opacity: 0; transform: scale(0.4); }
 
 /* The four workflow cards follow the story: the active one is highlighted. */
 .fw-dj-live .split_block-item { transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease, opacity 0.35s ease; }
-.fw-dj-live .split_block-item:not(.is-active) { opacity: 0.5; }
+.fw-dj-live .split_block-item:not(.is-active) { opacity: 0.6; }
 .fw-dj-live .split_block-item.is-active { border-color: var(--fw-accent); box-shadow: 0 0 0 1px var(--fw-accent), 0 18px 40px -24px rgba(19, 37, 60, 0.45); background-color: #f6f9fd; }
